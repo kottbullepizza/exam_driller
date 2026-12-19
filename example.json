@@ -1,0 +1,30 @@
+{
+	"2026-12-19": {
+		"q1": {
+			"question": "Example question 1 for exam 1",
+			"answer": "Example answer 1 for exam 1"
+		},
+		"q2": {
+			"question": "Example question 2 for exam 1",
+			"answer": "Example answer 2 for exam 1"
+		},
+		"q3": {
+			"question": "Example question 3 for exam 1",
+			"answer": "Example answer 3 for exam 1"
+		}
+	},
+	"2026-06-07": {
+		"q1": {
+			"question": "Example question 1 for exam 2",
+			"answer": "Example answer 1 for exam 2"
+		},
+		"q2": {
+			"question": "Example question 2 for exam 2",
+			"answer": "Example answer 2 for exam 2"
+		},
+		"q3": {
+			"question": "Example question 3 for exam 2",
+			"answer": "Example answer 3 for exam 2"
+		}
+	}
+}
