@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h> // for isspace
+#include <string.h>
+#include "readers.h"
+
+int main(void)
+{
+    /*
+     *  1) Retrieve and print psudo-random question from questions.json
+        (Future) 2) Take in input of user-answer
+        2) Retrieve and print solution for the corresponding question
+     */
+    
+    char *line = NULL;
+    size_t cap = 0;
+    size_t n = 0;
+
+    char *path = "exams.json";
+
+    // printf("Path: ");
+    // size_t n = getline(&line, &cap, stdin);
+    // line[strcspn(line, "\n")] = '\0'; // strips '\n'
+    // char path[n];
+    // strcpy(path, line);
+
+    printf("Exam date (YYYY-MM-DD): ");
+    n = getline(&line, &cap, stdin);
+    line[strcspn(line, "\n")] = '\0'; // strips '\n'
+    char exam_date[n];
+    strcpy(exam_date, line);
+
+    printf("Question number (n): ");
+    n = getline(&line, &cap, stdin);
+    line[strcspn(line, "\n")] = '\0'; // strips '\n'
+    char q_n[n + 2];
+    q_n[0] = 'q';
+    strcpy(q_n + 1, line);
+
+    printf("Question or answer (q/a): ");
+    n = getline(&line, &cap, stdin);
+    line[strcspn(line, "\n")] = '\0'; // strips '\n'
+    char *value = strcmp(line, "a") == 0 ? "answer" : "question";
+
+    // print_value(path, exam_date, q_n, "question");
+    print_value(path, exam_date, q_n, value);
+
+    if(strcmp(value, "question") == 0) {
+        printf("Want to view the answer (y/n)?");
+        n = getline(&line, &cap, stdin);
+        line[strcspn(line, "\n")] = '\0'; // strips '\n'
+        if (!strcmp(line, "")
+        || !strcmp(line, "y")
+        || !strcmp(line, "Y")
+        || !strcmp(line, "yes")
+        || !strcmp(line, "Yes")
+        || !strcmp(line, "YES")
+        ) {
+            print_value(path, exam_date, q_n, "answer");
+        }
+    }
+    
+    free(line);
+    return 0;
+}
