@@ -42,21 +42,32 @@ int main(void)
     line[strcspn(line, "\n")] = '\0'; // strips '\n'
     char *value = strcmp(line, "a") == 0 ? "answer" : "question";
 
-    // print_value(path, exam_date, q_n, "question");
     print_value(path, exam_date, q_n, value);
 
-    if(strcmp(value, "question") == 0) {
-        printf("Want to view the answer (y/n)?");
+    while (true) {
+        if(strcmp(value, "question") == 0) {
+            printf("Want to view the answer (y/n)? ");
+            n = getline(&line, &cap, stdin);
+            line[strcspn(line, "\n")] = '\0'; // strips '\n'
+            if (is_yes_or_blank(line)) {
+                print_value(path, exam_date, q_n, "answer");
+            }
+        }
+
+        printf("Want to continue (y/n)? ");
         n = getline(&line, &cap, stdin);
         line[strcspn(line, "\n")] = '\0'; // strips '\n'
-        if (!strcmp(line, "")
-        || !strcmp(line, "y")
-        || !strcmp(line, "Y")
-        || !strcmp(line, "yes")
-        || !strcmp(line, "Yes")
-        || !strcmp(line, "YES")
-        ) {
-            print_value(path, exam_date, q_n, "answer");
+        if (is_yes_or_blank(line)) {
+            printf("Question number (n): ");
+            n = getline(&line, &cap, stdin);
+            line[strcspn(line, "\n")] = '\0'; // strips '\n'
+            //q_n[n + 2];
+            q_n[0] = 'q';
+            strcpy(q_n + 1, line);
+
+            print_value(path, exam_date, q_n, value);
+        } else {
+            break;
         }
     }
     

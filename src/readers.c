@@ -5,6 +5,16 @@
 #include <string.h>
 #include <cjson/cJSON.h>
 
+bool is_yes_or_blank(char *str) {
+    return (!strcmp(str, "")
+        || !strcmp(str, "y")
+        || !strcmp(str, "Y")
+        || !strcmp(str, "yes")
+        || !strcmp(str, "Yes")
+        || !strcmp(str, "YES")
+        );
+}
+
 void print_value(char *path, char *exam_date, char *q_n, char *value) {
     FILE *fp = fopen(path, "r");
     if (fp == NULL) {
