@@ -14,15 +14,14 @@ int main(void)
     
     char *line = NULL;
     size_t cap = 0;
-    size_t n = 0;
+    ssize_t n = 0;
 
-    char *path = "exams.json";
 
-    // printf("Path: ");
-    // size_t n = getline(&line, &cap, stdin);
-    // line[strcspn(line, "\n")] = '\0'; // strips '\n'
-    // char path[n];
-    // strcpy(path, line);
+    printf("Path: ");
+    n = getline(&line, &cap, stdin);
+    line[strcspn(line, "\n")] = '\0'; // strips '\n'
+    char *path = strdup(line[0] == '\0' ? "haskell-exams.json" : line);
+    printf("Path chosen: %s\n", path);
 
     printf("Exam date (YYYY-MM-DD): ");
     n = getline(&line, &cap, stdin);
@@ -64,13 +63,15 @@ int main(void)
             //q_n[n + 2];
             q_n[0] = 'q';
             strcpy(q_n + 1, line);
-
+            
+            value = "question";
             print_value(path, exam_date, q_n, value);
         } else {
             break;
         }
     }
     
+    free(path);
     free(line);
     return 0;
 }
