@@ -15,6 +15,59 @@ bool is_yes_or_blank(char *str) {
         );
 }
 
+static cJSON *load_json(const char *path) {
+    FILE *fp = fopen(path, "r");
+    if (fp == NULL) {
+        fprintf(stderr, "Error: could not open %s\n", path);
+        return NULL;
+    }
+
+    fseek(fp, 0, SEEK_END);
+    long size = ftell(fp);
+    rewind(fp);
+    if (size < 0) {
+        fclose(fp);
+        return NULL;
+    }
+
+    char *buffer = malloc((size_t)size + 1);
+    if (buffer == NULL) {
+        fclose(fp);
+        return NULL;
+    }
+    size_t len = fread(buffer, 1, (size_t)size, fp);
+    buffer[len] = '\0';
+    fclose(fp);
+
+    cJSON *root = cJSON_Parse(buffer);
+    if (root == NULL) {
+        const char *err = cJSON_GetErrorPtr();
+        fprintf(stderr, "Parse error near: %.40s\n", err ? err : "?");
+    }
+    free(buffer);
+    return root;
+}
+
+void print_exam_dates(const char *path) {
+    cJSON *root = load_json(path);
+    if (root == NULL)
+        return;
+
+    if (!cJSON_IsObject(root)) {
+        fprintf(stderr, "Error: %s does not contain a JSON object\n", path);
+        cJSON_Delete(root);
+        return;
+    }
+
+    printf("Available exams:\n");
+    cJSON *exam;
+    cJSON_ArrayForEach(exam, root) {
+        printf("  %s (%d questions)\n", exam->string, cJSON_GetArraySize(exam));
+    }
+
+    cJSON_Delete(root);
+}
+
 void print_value(char *path, char *exam_date, char *q_n, char *value) {
     FILE *fp = fopen(path, "r");
     if (fp == NULL) {

@@ -4,8 +4,7 @@
 #include <string.h>
 #include "readers.h"
 
-int main(void)
-{
+int main(void) {
     /*
      *  1) Retrieve and print psudo-random question from questions.json
         (Future) 2) Take in input of user-answer
@@ -22,6 +21,7 @@ int main(void)
     line[strcspn(line, "\n")] = '\0'; // strips '\n'
     char *path = strdup(line[0] == '\0' ? "haskell-exams.json" : line);
     printf("Path chosen: %s\n", path);
+    print_exam_dates(path);
 
     printf("Exam date (YYYY-MM-DD): ");
     n = getline(&line, &cap, stdin);
